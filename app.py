@@ -434,7 +434,7 @@ def _cached_wati_templates(api_base, tenant_id, token):
     """Fetch template pages concurrently in small waves; cache for five minutes."""
     page_size = 200
     max_pages = 100
-    max_workers = 4
+    max_workers = 1
     url = f"{api_base}/{tenant_id}/api/v1/getMessageTemplates"
     headers = {
         "Authorization": f"Bearer {token}",
@@ -505,6 +505,7 @@ def _cached_wati_templates(api_base, tenant_id, token):
     return all_templates, None
 
 def fetch_all_wati_templates():
+    time.sleep(10)
     return _cached_wati_templates(WATI_API_URL, TENANT_ID, TOKEN)
 
 
