@@ -89,7 +89,7 @@ if not TENANT_ID or not TOKEN:
     st.stop()
 
 api_headers = {
-    "Authorization": "{TOKEN}",
+    "Authorization": TOKEN,
     "Content-Type": "application/json",
     "Accept": "application/json"
 }
@@ -437,7 +437,7 @@ def _cached_wati_templates(api_base, tenant_id, token):
     max_workers = 1
     url = f"{api_base}/{tenant_id}/api/v1/getMessageTemplates"
     headers = {
-        "Authorization": "{token}",
+        "Authorization": token,
         "Content-Type": "application/json",
         "Accept": "application/json"
     }
